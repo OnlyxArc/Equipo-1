@@ -5,30 +5,67 @@
 #include <string>
 using namespace std;
 
-// Estructura para almacenar préstamos de libros
+// =========================================================
+// Estructura Prestamo
+// Representa el préstamo de un libro realizado por un usuario
+// dentro del sistema de biblioteca.
+// Esta estructura se relaciona con Libro y Usuario mediante
+// sus respectivos IDs.
+// =========================================================
 struct Prestamo{
 
-    // Identificador único del préstamo
+    // ID único del préstamo.
+    // Debe comenzar con el prefijo "COD".
     string id;
 
-    // Relación con Usuario y Libro
+    // ID del usuario que solicita el préstamo.
+    // Permite relacionar el préstamo con un usuario registrado.
     string idUsuario;
+
+    // ID del libro prestado.
+    // Permite relacionar el préstamo con un libro registrado.
     string idLibro;
 
-    // Datos del préstamo
+    // Fecha en la que se realizó el préstamo.
     string fechaPrestamo;
-    string fechaEntrega;
-    string estado; // Activo, Entregado o Retrasado
 
-    // Muestra la información del préstamo
+    // Fecha en la que el libro debe ser devuelto.
+    string fechaEntrega;
+
+    // Estado actual del préstamo.
+    // Ejemplos:
+    // Activo
+    // Entregado
+    // Retrasado
+    string estado;
+
+    // -----------------------------------------------------
+    // Método mostrar()
+    // Muestra en pantalla toda la información almacenada
+    // en el préstamo.
+    // Este método es utilizado por GenericService<T>
+    // para visualizar los registros.
+    // -----------------------------------------------------
     void mostrar() const{
 
         cout << "\n----- PRESTAMO -----\n";
+
+        // Mostrar ID del préstamo
         cout << "ID: " << id << endl;
+
+        // Mostrar usuario relacionado
         cout << "ID Usuario: " << idUsuario << endl;
+
+        // Mostrar libro relacionado
         cout << "ID Libro: " << idLibro << endl;
+
+        // Mostrar fecha de préstamo
         cout << "Fecha Prestamo: " << fechaPrestamo << endl;
+
+        // Mostrar fecha de entrega
         cout << "Fecha Entrega: " << fechaEntrega << endl;
+
+        // Mostrar estado actual del préstamo
         cout << "Estado: " << estado << endl;
     }
 };
